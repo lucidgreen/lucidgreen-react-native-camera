@@ -33,6 +33,7 @@ jobs:
           fi
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint && pnpm run prettycheck && pnpm run typecheck
+      - run: ruby scripts/check-podspec.rb
       # Trusted publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@11
       # prepublishOnly builds dist.
