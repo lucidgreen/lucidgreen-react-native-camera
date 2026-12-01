@@ -49,6 +49,17 @@ High performance barcode scanner for React Native using VisionCamera.
 
 A working project can be found at [vision-camera-barcode-scanner-example](./example)
 
+## Releasing (LucidGreen)
+
+`@lucidgreen/react-native-camera` is published from GitHub Actions, never from a laptop:
+
+1. In a PR, bump `version` in `package.json` (pnpm only: `pnpm install`, `pnpm run build`).
+2. Land the PR on `master`.
+3. Tag that commit and push the tag: `git tag v0.1.11 && git push origin v0.1.11`.
+
+The `publish` workflow (`.github/workflows/publish.yml`) checks that the tag matches `package.json`,
+builds, and runs `npm publish` with npm trusted publishing (GitHub OIDC), so no npm token is needed.
+
 ## Install
 
 > [!WARNING]

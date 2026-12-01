@@ -1,10 +1,13 @@
 {
   "name": "@lucidgreen/react-native-camera",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "High performance barcode scanner for React Native using VisionCamera",
   "author": "Olivier Louvignes <olivier@mgcrea.io>",
-  "repository": "github:mgcrea/vision-camera-code-scanner",
-  "homepage": "https://github.com/mgcrea/vision-camera-code-scanner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucidgreen/lucidgreen-react-native-camera.git"
+  },
+  "homepage": "https://github.com/lucidgreen/lucidgreen-react-native-camera#readme",
   "license": "MIT",
   "type": "module",
   "publishConfig": {
@@ -75,9 +78,13 @@
     "react-native-orientation-locker": "^1.7.0",
     "react-native-vision-camera": "4.7.2",
     "react-native-worklets-core": "1.6.2",
-    "release-it": "^17.2.0",
     "tsup": "^8.0.2",
     "typescript": "^5.4.5"
   },
-  "packageManager": "pnpm@10.6.3+sha512.bb45e34d50a9a76e858a95837301bfb6bd6d35aea2c5d52094fa497a467c43f5c440103ce2511e9e0a2f89c3d6071baac3358fc68ac6fb75e2ceb3d2736065e6"
+  "packageManager": "pnpm@10.6.3+sha512.bb45e34d50a9a76e858a95837301bfb6bd6d35aea2c5d52094fa497a467c43f5c440103ce2511e9e0a2f89c3d6071baac3358fc68ac6fb75e2ceb3d2736065e6",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
 }
