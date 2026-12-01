@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { Platform, type ViewProps } from "react-native";
+import Orientation, { OrientationType } from "react-native-orientation-locker";
 import {
+  type Orientation as CameraOrientation,
   type CameraProps,
   type Frame,
-  type Orientation as CameraOrientation,
   runAtTargetFps,
-  useFrameProcessor
+  useFrameProcessor,
 } from "react-native-vision-camera";
 import { useSharedValue, Worklets } from "react-native-worklets-core";
+import { computeHighlights } from "..";
 import { ScanBarcodesOptions, scanCodes } from "../module";
 import type { Barcode, BarcodeType, Highlight, Rect, Size } from "../types";
-import { computeHighlights } from "..";
 import { useLatestSharedValue } from "./useLatestSharedValue";
-import Orientation, { OrientationType } from "react-native-orientation-locker";
 
 type ResizeMode = NonNullable<CameraProps["resizeMode"]>;
 

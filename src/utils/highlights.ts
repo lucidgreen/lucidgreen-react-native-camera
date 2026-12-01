@@ -1,8 +1,8 @@
+import { Platform } from "react-native";
 import type { CameraProps, Frame } from "react-native-vision-camera";
 import type { Barcode, Highlight, Size } from "../types";
 import { computeBoundingBoxFromCornerPoints } from "./convert";
 import { applyScaleFactor, applyTransformation } from "./geometry";
-import { Platform } from "react-native";
 
 export const computeHighlights = (
   barcodes: Pick<Barcode, "value" | "cornerPoints">[],

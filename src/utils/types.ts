@@ -1,5 +1,5 @@
-import type { BarcodeType, iOSSymbology } from "../types";
 import { AndroidBarcodeFormat } from "..";
+import type { BarcodeType, iOSSymbology } from "../types";
 
 export const normalizeiOSCodeType = (symbology: iOSSymbology): BarcodeType => {
   "worklet";
