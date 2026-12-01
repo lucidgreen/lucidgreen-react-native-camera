@@ -1,6 +1,9 @@
 #import "CodeScannerProcessorPlugin.h"
 #include <Foundation/Foundation.h>
 #import <React/RCTLog.h>
+#if TARGET_OS_SIMULATOR
+#import <CoreML/CoreML.h>
+#endif
 
 static RCTEventEmitter* eventEmitter = nil;
 
@@ -100,6 +103,30 @@ static RCTEventEmitter* eventEmitter = nil;
 
         completion(request.results);
       }];
+
+#if TARGET_OS_SIMULATOR
+  // The iOS simulator has no Neural Engine or GPU inference context for Vision.
+  // With the default revision (4) every request fails with "Could not create
+  // inference context"; pinned to the CPU, revisions 3 and 4 run but decode
+  // nothing. Revision 2 pinned to the CPU decodes QR, Code 128 and the other
+  // symbologies normally (checked on iOS 26.5 and 27). Devices keep the
+  // default revision and compute device. Set before `symbologies`, which are
+  // validated against the revision.
+  request.revision = VNDetectBarcodesRequestRevision2;
+  if (@available(iOS 17.0, *)) {
+    NSDictionary* devices = [request supportedComputeStageDevicesAndReturnError:nil];
+    for (VNComputeStage stage in devices) {
+      for (id<MLComputeDeviceProtocol> device in devices[stage]) {
+        if ([device isKindOfClass:[MLCPUComputeDevice class]]) {
+          [request setComputeDevice:device forComputeStage:stage];
+          break;
+        }
+      }
+    }
+  } else {
+    request.usesCPUOnly = YES;
+  }
+#endif
 
   // Set the symbologies to be detected
   if (symbologies.count > 0) {
